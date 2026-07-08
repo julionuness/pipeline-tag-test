@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Setup GitVersion
+        uses: gittools/actions/gitversion/setup@v3
+        with:
+          versionSpec: '6.0.x'
+
+      - name: Execute GitVersion
+        id: gitversion
+        uses: gittools/actions/gitversion/execute@v3
+
+      - name: Build
+        run: dotnet build --configuration Release /p:Version=${{ steps.gitversion.outputs.semVer }}
+
+      - name: Create and push tag
+        run: |
+          git tag v${{ steps.gitversion.outputs.semVer }} ${{ github.sha }}
+          git push origin v${{ steps.gitversion.outputs.semVer }}
