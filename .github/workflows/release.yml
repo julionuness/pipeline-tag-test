@@ -38,3 +38,11 @@ jobs:
         run: |
           git tag v${{ steps.gitversion.outputs.semVer }} ${{ github.sha }}
           git push origin v${{ steps.gitversion.outputs.semVer }}
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v${{ steps.gitversion.outputs.semVer }} \
+            --title v${{ steps.gitversion.outputs.semVer }} \
+            --generate-notes
