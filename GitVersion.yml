@@ -1,10 +1,4 @@
-mode: Mainline
-branches:
-  main:
-    regex: ^main$
-    mode: Mainline
-    increment: Inherit
-    is-main-branch: true
+workflow: TrunkBased/preview1
 
 major-version-bump-message: '(?s).*BREAKING CHANGE:.*'
 minor-version-bump-message: '^(feat)(\(.+\))?:.*'
